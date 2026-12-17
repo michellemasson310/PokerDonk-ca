@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PokerDonk.ca — Canada's Poker Hub</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo">
+        <img src="logo.jpg" alt="PokerDonk.ca Mascot" class="logo-img" />
+        PokerDonk<span class="ca">.ca</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="sites.html">Best Sites</a></li>
+          <li><a href="merch.html">Merch</a></li>
+          <li><a href="training.html">Training</a></li>
+          <li><a href="directory.html">Live Directory</a></li>
+          <li><a href="apps.html">Apps</a></li>
+          <li><a href="blog.html">Blogs &amp; Podcasts</a></li>
+        </ul>
+      </nav>
+      <a href="training.html" class="nav-cta">Free Quiz</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <img src="logo.jpg" alt="PokerDonk.ca Logo" class="hero-logo" />
+        <div class="hero-tagline">NEVER BLUFF A DONKEY</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Featured Poker Merch</h2>
+            <p>Direct-shipped poker gear, challenge coins, and grinder apparel across Canada.</p>
+          </div>
+          <a href="merch.html" class="btn btn-outline">View All Merch →</a>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div>
+              <div class="card-tag">Direct Sale</div>
+              <div class="merch-img">
+                <img src="donkey-coin.jpg" alt="Commemorative Coin Featuring a Donkey Design" />
+              </div>
+              <h3>1/4pcs of a Commemorative Coin Featuring a Donkey Design, Designed for Poker Card Enthusiasts, with a Golden Plating, Ideal As a Challenge Coin Or a Special Gift</h3>
+              <p>Gold-plated poker challenge coin featuring a 7-2 donkey design—great for card protectors or gifts.</p>
+            </div>
+            <div>
+              <select class="pack-select" onchange="updateCoinPrice(this, 'homeCoinPrice')">
+                <option value="20" selected>1 Coin — $20.00 CAD</option>
+                <option value="65">4 Coins Pack — $65.00 CAD</option>
+              </select>
+              <div class="merch-price" id="homeCoinPrice">$20.00 CAD</div>
+              <a href="#" class="btn btn-green" style="width: 100%;" onclick="buyItem('Donkey Commemorative Coin', 'homeCoinPrice', null)">Buy Direct</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-tag">Direct Sale</div>
+              <div class="merch-img">
+                <img src="donk-shirt.jpg" alt="Peach-Bruh Men'S Funny Donkey Graphic T-Shirt" />
+              </div>
+              <h3>Peach-Bruh Men'S Funny Donkey Graphic T-Shirt - Black Casual Short Sleeve Tee with Smiling Donkey Art, Regular Fit Round Neck, Machine Washable for Casual Attire, Comfortable Fit Shirt, Perfect Gift for Donkey Lovers, Everyday Outfit, Playful Design</h3>
+              <p>Black regular-fit short sleeve tee with smiling donkey art—machine washable and comfortable for everyday wear.</p>
+            </div>
+            <div>
+              <select class="pack-select" id="homeShirtSize">
+                <option value="S">Size: Small</option>
+                <option value="M" selected>Size: Medium</option>
+                <option value="L">Size: Large</option>
+                <option value="XL">Size: XL</option>
+                <option value="2XL">Size: 2XL</option>
+              </select>
+              <div class="merch-price">$35.00 CAD</div>
+              <a href="#" class="btn btn-green" style="width: 100%;" onclick="buyItem('Peach-Bruh Donkey Graphic T-Shirt', null, 'homeShirtSize', '$35.00 CAD')">Buy Direct</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="merch-img">
+                <div class="emoji">🧥</div>
+                <strong>PokerDonk.ca Grinder Hoodie</strong>
+              </div>
+              <h3>Donk Grinder Fleece Hoodie</h3>
+              <p>Oversized hood for locking in at the final table. Minimalist embroidered spade logo.</p>
+            </div>
+            <div>
+              <div class="merch-price">$64.99 CAD</div>
+              <a href="merch.html" class="btn btn-green" style="width: 100%;">Buy Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="border-top: 1px solid var(--border);">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Explore PokerDonk.ca</h2>
+            <p>Jump straight into the section you need.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div>
+              <div class="card-tag">Affiliates</div>
+              <h3>Best Poker Sites</h3>
+              <p>Verified welcome offers for Ontario and Rest-of-Canada players with Interac payouts.</p>
+            </div>
+            <a href="sites.html" class="btn btn-primary">View Sites →</a>
+          </div>
+          <div class="card">
+            <div>
+              <div class="card-tag">POD Store</div>
+              <h3>Poker Merch</h3>
+              <p>Heavyweight hoodies, table-ready tees, and grinder hats shipped across Canada.</p>
+            </div>
+            <a href="merch.html" class="btn btn-green">Shop Merch →</a>
+          </div>
+          <div class="card">
+            <div>
+              <div class="card-tag">Coaching</div>
+              <h3>Training &amp; Quizzes</h3>
+              <p>Test your pre-flop instincts and download our free 15-page cheat sheet.</p>
+            </div>
+            <a href="training.html" class="btn btn-outline">Start Training →</a>
+          </div>
+          <div class="card">
+            <div>
+              <div class="card-tag">Live Poker</div>
+              <h3>Canadian Directory</h3>
+              <p>Filter poker rooms and major festival stops across ON, QC, BC, and AB.</p>
+            </div>
+            <a href="directory.html" class="btn btn-outline">Browse Rooms →</a>
+          </div>
+          <div class="card">
+            <div>
+              <div class="card-tag">Software</div>
+              <h3>Bankroll Tracker App</h3>
+              <p>Track sessions, winrates, and use our free bankroll guideline calculator.</p>
+            </div>
+            <a href="apps.html" class="btn btn-primary">Explore Apps →</a>
+          </div>
+          <div class="card">
+            <div>
+              <div class="card-tag">Content</div>
+              <h3>Blogs &amp; Podcasts</h3>
+              <p>Read strategy posts, live trip reports, and tune into PokerDonk episodes.</p>
+            </div>
+            <a href="blog.html" class="btn btn-outline">Listen &amp; Read →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>PokerDonk.ca</strong> © 2026. All rights reserved.</p>
+      <p class="rg">19+ in most Canadian provinces (18+ in AB, MB, QC). Play responsibly.</p>
+    </div>
+  </footer>
+
+  <script>
+    function updateCoinPrice(selectEl, priceId) {
+      const amount = Number(selectEl.value).toFixed(2);
+      document.getElementById(priceId).textContent = `$${amount} CAD`;
+    }
+
+    function buyItem(itemName, priceId, sizeId, fixedPrice) {
+      const priceText = priceId ? document.getElementById(priceId).textContent : fixedPrice;
+      const sizeText = sizeId ? ` (Size: ${document.getElementById(sizeId).value})` : '';
+      alert(`Direct order selected: ${itemName}${sizeText} — ${priceText}. Connect Stripe, PayPal, or Square checkout here!`);
+    }
+  </script>
+</body>
+</html>

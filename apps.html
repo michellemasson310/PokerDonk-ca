@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poker Apps &amp; Bankroll Tools — PokerDonk.ca</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo">
+        <img src="logo.jpg" alt="PokerDonk.ca Mascot" class="logo-img" />
+        PokerDonk<span class="ca">.ca</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="sites.html">Best Sites</a></li>
+          <li><a href="merch.html">Merch</a></li>
+          <li><a href="training.html">Training</a></li>
+          <li><a href="directory.html">Live Directory</a></li>
+          <li><a href="apps.html" class="active">Apps</a></li>
+          <li><a href="blog.html">Blogs &amp; Podcasts</a></li>
+        </ul>
+      </nav>
+      <a href="training.html" class="nav-cta">Free Quiz</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <h1>Poker Apps &amp; Bankroll Tools</h1>
+        <p>Level up your game management with our lightweight tools and apps built for serious grinders.</p>
+      </div>
+    </div>
+
+    <section>
+      <div class="container grid-2">
+        <div class="card">
+          <div>
+            <div class="card-tag">Featured App</div>
+            <h3>DonkBankroll Pro Tracker</h3>
+            <p>
+              Track every live and online session in CAD or USD. Visualize your hourly rate,
+              BB/100 winrate, variance swings, and tax-ready annual summaries.
+            </p>
+            <ul class="feature-list">
+              <li>Offline-first logging for live casino sessions</li>
+              <li>Automated hourly rate &amp; ROI charts</li>
+              <li>One-time purchase — no bloated subscriptions</li>
+            </ul>
+            <div class="merch-price">$19.99 CAD <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 400;">/ lifetime license</span></div>
+          </div>
+          <a href="#" class="btn btn-primary" onclick="alert('Connect to Stripe, Gumroad, or LemonSqueezy')">Download App →</a>
+        </div>
+
+        <div class="quiz-box">
+          <div class="card-tag">Free Mini-Tool</div>
+          <h3>Quick Bankroll Guideline Calculator</h3>
+          <p style="margin-bottom: 14px; color: var(--text-muted); font-size: 0.92rem;">
+            See how many buy-ins you should hold for your main stake.
+          </p>
+          <div class="calc-group">
+            <label for="gameType">Game Type</label>
+            <select id="gameType" onchange="calcBankroll()">
+              <option value="30">Cash Game — Conservative (30 Buy-ins)</option>
+              <option value="20">Cash Game — Standard (20 Buy-ins)</option>
+              <option value="100">Tournaments / MTTs (100 Buy-ins)</option>
+            </select>
+          </div>
+          <div class="calc-group">
+            <label for="buyIn">Average Buy-in ($ CAD)</label>
+            <input type="number" id="buyIn" value="300" min="1" oninput="calcBankroll()" />
+          </div>
+          <div class="calc-result" id="calcResult">
+            Recommended Bankroll: <strong>$9,000 CAD</strong> (30 buy-ins)
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>PokerDonk.ca</strong> © 2026. All rights reserved.</p>
+      <p class="rg">19+ in most Canadian provinces (18+ in AB, MB, QC). Play responsibly.</p>
+    </div>
+  </footer>
+
+  <script>
+    function calcBankroll() {
+      const multiplier = parseInt(document.getElementById('gameType').value, 10) || 30;
+      const buyIn = parseFloat(document.getElementById('buyIn').value) || 0;
+      const total = multiplier * buyIn;
+      document.getElementById('calcResult').innerHTML =
+        `Recommended Bankroll: <strong>$${total.toLocaleString('en-CA')} CAD</strong> (${multiplier} buy-ins)`;
+    }
+  </script>
+</body>
+</html>

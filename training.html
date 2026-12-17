@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Training, Quizzes &amp; Coaching — PokerDonk.ca</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo">
+        <img src="logo.jpg" alt="PokerDonk.ca Mascot" class="logo-img" />
+        PokerDonk<span class="ca">.ca</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="sites.html">Best Sites</a></li>
+          <li><a href="merch.html">Merch</a></li>
+          <li><a href="training.html" class="active">Training</a></li>
+          <li><a href="directory.html">Live Directory</a></li>
+          <li><a href="apps.html">Apps</a></li>
+          <li><a href="blog.html">Blogs &amp; Podcasts</a></li>
+        </ul>
+      </nav>
+      <a href="training.html" class="nav-cta">Free Quiz</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <h1>Training Tools, Quizzes &amp; Coaching</h1>
+        <p>Test your instincts with quick daily spots and join our coaching funnel to plug your biggest leaks.</p>
+      </div>
+    </div>
+
+    <section>
+      <div class="container grid-2">
+        <div class="quiz-box">
+          <div class="card-tag">Interactive Spot Quiz</div>
+          <h3>Pre-Flop Decision Check (100bb Cash)</h3>
+          <p style="margin-top: 8px; color: var(--text-muted);">
+            You're on the <strong>Button</strong> with <strong>A♠ 9♦</strong>. Action folds to the Cutoff, who opens to <strong>2.5bb</strong>. What is your standard play?
+          </p>
+          <div class="quiz-options">
+            <button class="quiz-btn" onclick="checkQuiz('fold')">Fold</button>
+            <button class="quiz-btn" onclick="checkQuiz('call')">Call</button>
+            <button class="quiz-btn" onclick="checkQuiz('3bet')">3-Bet to 8bb</button>
+          </div>
+          <div id="quizFeedback" class="quiz-feedback"></div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-tag">Free Coaching Funnel</div>
+            <h3>Get Our Free 15-Page Pre-Flop Cheat Sheet</h3>
+            <p>
+              Enter your email to grab the downloadable PDF charts and book a free 15-minute leak-finder call.
+            </p>
+            <ul class="feature-list">
+              <li>6-Max Cash &amp; MTT Opening Ranges</li>
+              <li>3-Bet &amp; Squeeze Bluffing Guidelines</li>
+              <li>Access to Private Study Discord</li>
+            </ul>
+          </div>
+          <form class="inline-form" onsubmit="handleLeadSubmit(event)">
+            <input type="email" id="leadEmail" placeholder="you@example.com" required />
+            <button type="submit" class="btn btn-primary">Send Charts →</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>PokerDonk.ca</strong> © 2026. All rights reserved.</p>
+      <p class="rg">19+ in most Canadian provinces (18+ in AB, MB, QC). Play responsibly.</p>
+    </div>
+  </footer>
+
+  <script>
+    function checkQuiz(choice) {
+      const box = document.getElementById('quizFeedback');
+      box.className = 'quiz-feedback';
+      if (choice === '3bet') {
+        box.classList.add('correct');
+        box.innerHTML = '<strong>Nice!</strong> A9o on the button vs a CO open is a great mix of 3-bet bluff (blocking strong Ax) and fold—calling invites squeezes from the blinds.';
+      } else if (choice === 'fold') {
+        box.classList.add('correct');
+        box.innerHTML = '<strong>Disciplined fold!</strong> A9o is dominated by better Aces when called and plays poorly multi-way. Mixing folds and occasional 3-bet bluffs is standard.';
+      } else {
+        box.classList.add('wrong');
+        box.innerHTML = '<strong>Leaky flat!</strong> Calling A9o on the button risks getting squeezed off your equity and leaves you dominated by A-T+ and A-K. Prefer 3-betting or folding.';
+      }
+    }
+
+    function handleLeadSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('leadEmail').value;
+      alert('Connect this form to Mailchimp/ConvertKit to send charts to ' + email);
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>

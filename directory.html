@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canadian Live Poker Directory — PokerDonk.ca</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo">
+        <img src="logo.jpg" alt="PokerDonk.ca Mascot" class="logo-img" />
+        PokerDonk<span class="ca">.ca</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="sites.html">Best Sites</a></li>
+          <li><a href="merch.html">Merch</a></li>
+          <li><a href="training.html">Training</a></li>
+          <li><a href="directory.html" class="active">Live Directory</a></li>
+          <li><a href="apps.html">Apps</a></li>
+          <li><a href="blog.html">Blogs &amp; Podcasts</a></li>
+        </ul>
+      </nav>
+      <a href="training.html" class="nav-cta">Free Quiz</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <h1>Canadian Live Poker Directory &amp; Events</h1>
+        <p>Browse notable Canadian poker rooms and upcoming festival stops by province.</p>
+      </div>
+    </div>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterRooms('ALL', this)">All</button>
+            <button class="filter-btn" onclick="filterRooms('ON', this)">Ontario</button>
+            <button class="filter-btn" onclick="filterRooms('QC', this)">Quebec</button>
+            <button class="filter-btn" onclick="filterRooms('BC', this)">BC</button>
+            <button class="filter-btn" onclick="filterRooms('AB', this)">Alberta</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table id="roomsTable">
+            <thead>
+              <tr>
+                <th>Poker Room / Venue</th>
+                <th>City, Province</th>
+                <th>Popular Games</th>
+                <th>Upcoming Event / Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-prov="ON">
+                <td><strong>Casino Niagara</strong></td>
+                <td>Niagara Falls, ON</td>
+                <td>$1/$3, $2/$5 NLH</td>
+                <td>Daily Cash &amp; Weekend Action</td>
+              </tr>
+              <tr data-prov="ON">
+                <td><strong>Great Canadian Casino Resort</strong></td>
+                <td>Toronto, ON</td>
+                <td>$1/$3, $2/$5, PLO</td>
+                <td>Major Regional Festival Hub</td>
+              </tr>
+              <tr data-prov="ON">
+                <td><strong>Casino Rama Resort</strong></td>
+                <td>Orillia, ON</td>
+                <td>$1/$3, $2/$5 NLH</td>
+                <td>Regular Tournament Series</td>
+              </tr>
+              <tr data-prov="QC">
+                <td><strong>Playground Poker Club</strong></td>
+                <td>Kahnawake, QC</td>
+                <td>$1/$2 to $5/$10+</td>
+                <td>WPT &amp; Major Canadian Stops</td>
+              </tr>
+              <tr data-prov="QC">
+                <td><strong>Casino de Montréal</strong></td>
+                <td>Montréal, QC</td>
+                <td>$1/$2, $2/$5 NLH</td>
+                <td>24/7 Poker Room</td>
+              </tr>
+              <tr data-prov="BC">
+                <td><strong>River Rock Casino Resort</strong></td>
+                <td>Richmond, BC</td>
+                <td>$1/$3, $2/$5 NLH</td>
+                <td>Flagship Lower Mainland Room</td>
+              </tr>
+              <tr data-prov="AB">
+                <td><strong>Deerfoot Inn &amp; Casino</strong></td>
+                <td>Calgary, AB</td>
+                <td>$1/$2, $2/$5, PLO</td>
+                <td>WSOP Circuit Host Venue</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>PokerDonk.ca</strong> © 2026. All rights reserved.</p>
+      <p class="rg">19+ in most Canadian provinces (18+ in AB, MB, QC). Play responsibly.</p>
+    </div>
+  </footer>
+
+  <script>
+    function filterRooms(prov, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#roomsTable tbody tr').forEach(row => {
+        row.style.display = (prov === 'ALL' || row.getAttribute('data-prov') === prov) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
